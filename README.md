@@ -1,5 +1,3 @@
-Copyright (C) 2026 The Android Open Source Project
-
 Device configuration for Meizu 21 Note
 ======================================
 
@@ -36,6 +34,7 @@ IR Blaster | Yes
 
 ```
 #
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
 ```
