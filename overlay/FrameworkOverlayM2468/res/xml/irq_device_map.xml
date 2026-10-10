@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<irq-device-map>
+    <device name="pm8xxx_rtc_alarm">
+        <subsystem>Alarm</subsystem>
+    </device>
+    <device name="qcom_rx_wakelock">
+        <subsystem>Network_Data</subsystem>
+    </device>
+    <device name="smp2p-sleepstate">
+        <subsystem>Sensor</subsystem>
+    </device>
+    <device name="hs_uart_wakeup">
+        <subsystem>Bluetooth</subsystem>
+    </device>
+    <device name="wlan_wake_irq">
+        <subsystem>Wifi</subsystem>
+    </device>
+</irq-device-map>
