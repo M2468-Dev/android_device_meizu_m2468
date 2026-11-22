@@ -134,6 +134,9 @@ PRODUCT_PACKAGES += \
 
 # Display
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/compat/compatconfig.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/compatconfig/compatconfig.xml
+
+PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946556686634115.xml
 
 PRODUCT_PACKAGES += \
