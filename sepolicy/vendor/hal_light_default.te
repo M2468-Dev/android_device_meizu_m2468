@@ -1,0 +1,4 @@
+allow hal_light_default vendor_aw2016_device:chr_file { open write ioctl };
+allowxperm hal_light_default vendor_aw2016_device:chr_file ioctl 0x2016;
+
+wakelock_use(hal_light_default)
