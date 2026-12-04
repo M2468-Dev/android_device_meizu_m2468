@@ -21,6 +21,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/meizu/m2468',
+    'hardware/meizu',
     'hardware/qcom-caf/wlan',
     'hardware/qcom-caf/sm8550',
     'vendor/qcom/opensource/commonsys-intf/display',
@@ -51,6 +52,9 @@ blob_fixups: blob_fixups_user_type = {
 
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
+        
+    'vendor/lib64/hw/camera.qcom.so': blob_fixup()
+        .add_needed('libcamera_session_parameters.meizu.so'),
 
     'vendor/lib64/libarcsoft_beautyshot.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')

@@ -327,6 +327,7 @@ PRODUCT_SHIPPING_API_LEVEL := 34
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    hardware/meizu \
 	vendor/qcom/opensource/usb/etc
 
 # Runtime symlinks required by stock blobs
