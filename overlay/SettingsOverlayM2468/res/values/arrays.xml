@@ -6,4 +6,22 @@
 <resources>
     <string-array name="charging_control_mode_entries" translatable="false" />
     <string-array name="charging_control_mode_values" translatable="false" />
+
+    <!-- Display settings screen, Color mode options. Must be the same length and order as
+         config_color_mode_options_values below. Only the values that also appear in
+         frameworks/base/core/res/res/values/config.xml's config_availableColorModes are shown. -->
+    <string-array name="config_color_mode_options_strings" translatable="false">
+        <item>Adaptive</item>
+        <item>Dynamic</item>
+        <item>Standard</item>
+    </string-array>
+    
+    <!-- Display settings screen, Color mode options. Must be the same length and order as
+         config_color_mode_options_strings above. Only the values that also appear in
+         frameworks/base/core/res/res/values/config.xml's config_availableColorModes are shown. -->
+    <integer-array name="config_color_mode_options_values">
+        <item>264</item>
+        <item>265</item>
+        <item>266</item>
+    </integer-array>
 </resources>
