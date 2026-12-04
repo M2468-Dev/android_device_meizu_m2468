@@ -1,3 +1,4 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.meizu\.m2468    u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.meizu    u:object_r:hal_light_default_exec:s0
 /dev/aw2016_led    u:object_r:vendor_aw2016_device:s0
 /sys/devices/platform/soc/8c0000\.qcom,qupv3_2_geni_se/89c000\.i2c/i2c-[0-9]+/[0-9]+-0064/leds/rgb_led(/.*)?    u:object_r:sysfs_leds:s0
