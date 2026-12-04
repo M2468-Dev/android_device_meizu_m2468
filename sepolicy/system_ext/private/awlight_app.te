@@ -1,0 +1,4 @@
+type awlight_app, domain, coredomain;
+app_domain(awlight_app)
+platform_app_domain(awlight_app)
+hal_client_domain(awlight_app, hal_light)
