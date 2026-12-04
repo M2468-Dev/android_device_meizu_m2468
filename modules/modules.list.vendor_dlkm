@@ -30,6 +30,7 @@ ipa_clientsm.ko
 ipanetm.ko
 qca_cld3_kiwi_v2.ko
 leds-gpio.ko
+leds_aw2016.ko
 lpass_cdc_dlkm.ko
 swr_dlkm.ko
 swr_ctrl_dlkm.ko
