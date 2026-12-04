@@ -9,5 +9,9 @@
 # Goodix double tap gesture
 /sys/devices/platform/main_touch.0 gesture/double_en 0660 system system
 
+# RGB notification light
+/dev/aw2016_led 0660 system system
+/sys/class/leds/rgb_led sync_brightness 0220 system system
+
 # NFC
 /dev/tms_nfc 0660 nfc nfc
