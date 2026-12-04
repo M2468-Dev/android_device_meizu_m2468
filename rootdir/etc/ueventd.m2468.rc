@@ -2,6 +2,10 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+# RGB notification light
+/dev/aw2016_led 0660 system system
+/sys/class/leds/rgb_led sync_brightness 0220 system system
+
 # Gesture and FOD
 /dev/jiiov_fp 0660 system system
 /sys/devices/platform/main_touch.0 gesture/fod_en 0660 system system
