@@ -80,4 +80,11 @@
     <integer-array name="config_screenDarkeningThresholds">
         <item>200</item>
     </integer-array>
+    
+    <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
+    <integer-array name="config_availableColorModes">
+        <item>264</item>
+        <item>265</item>
+        <item>266</item>
+    </integer-array>
 </resources>
