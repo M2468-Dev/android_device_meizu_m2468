@@ -1,0 +1,2 @@
+# Sensors
+genfscon sysfs /devices/platform/main_touch.0/gesture/double_en u:object_r:vendor_sysfs_sensors:s0

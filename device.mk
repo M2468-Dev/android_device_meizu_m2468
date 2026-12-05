@@ -386,6 +386,7 @@ PRODUCT_COPY_FILES += \
 
 # Ueventd
 PRODUCT_PACKAGES += \
+    ueventd.m2468.rc \
     ueventd.qcom.rc
 
 # Update engine
