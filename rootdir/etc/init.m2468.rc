@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Apply the selected mode after persistent properties have been restored.
+on property:sys.boot_completed=1 && property:vendor.all.modules.ready=1 && property:persist.sys.meizu.aod_light_mode=*
+    wait /sys/kernel/display_drivers/aod_light_mode
+    write /sys/kernel/display_drivers/aod_light_mode ${persist.sys.meizu.aod_light_mode:-0}
