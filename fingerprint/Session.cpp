@@ -25,6 +25,9 @@ namespace {
 using Clock = SerialExecutor::Clock;
 using namespace std::chrono_literals;
 
+// Android touch pointers use IDs 0..31. SystemUI's AOD interrupt has no touch pointer.
+constexpr int32_t kAodPointerId = 32;
+
 class CancellationSignal final : public common::BnCancellationSignal {
   public:
     CancellationSignal(std::weak_ptr<Session> session, uint64_t generation)
@@ -463,11 +466,18 @@ ndk::ScopedAStatus Session::onPointerDownWithContext(const fp::PointerContext& c
     if (mClosed) return ndk::ScopedAStatus::ok();
     if (!mUdfps.containsPoint(context.x, context.y))
         return ndk::ScopedAStatus::ok();
-    return onPointerDown(context.pointerId, static_cast<int32_t>(context.x),
+    int32_t id = context.isAod && context.pointerId == -1 ? kAodPointerId : context.pointerId;
+    return onPointerDown(id, static_cast<int32_t>(context.x),
                          static_cast<int32_t>(context.y),
                          context.minor, context.major);
 }
 ndk::ScopedAStatus Session::onPointerUpWithContext(const fp::PointerContext& context) {
+    // SystemUI's AOD timeout sends -1 with isAod=false. Release only the AOD
+    // pointer in case a subsequent real touch is already waiting for HBM.
+    if (context.pointerId == -1) {
+        post([](Session& s) { s.mUdfps.pointerUp(kAodPointerId); });
+        return ndk::ScopedAStatus::ok();
+    }
     return onPointerUp(context.pointerId);
 }
 ndk::ScopedAStatus Session::onPointerCancelWithContext(const fp::PointerContext&) {
