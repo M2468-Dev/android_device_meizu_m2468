@@ -2,5 +2,9 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+# Fingerprint
+/dev/jiiov_fp 0660 system system
+/sys/devices/platform/main_touch.0 gesture/fod_en 0660 system system
+
 # Goodix double tap gesture
 /sys/devices/platform/main_touch.0 gesture/double_en 0660 system system
