@@ -189,13 +189,6 @@
         </interface>
     </hal>
     <hal format="aidl" optional="true">
-        <name>vendor.anc.fingerprint.extension</name>
-        <interface>
-            <name>IFingerprintExtension</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl" optional="true">
         <name>vendor.awa.reality</name>
         <version>1-2</version>
         <interface>
