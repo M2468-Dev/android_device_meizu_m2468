@@ -3,5 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Sensors
+/sys/devices/platform/main_touch.0 gesture/double_en 0660 system system
+
 # USB
 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/typec/port0 data_role 0660 system system
