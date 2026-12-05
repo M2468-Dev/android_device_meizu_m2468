@@ -150,7 +150,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-	android.hardware.biometrics.fingerprint-service-jv \
+    android.hardware.biometrics.fingerprint-service.m2468 \
     android.hardware.fingerprint.prebuilt.xml
 
 # Fstab
