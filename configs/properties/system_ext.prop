@@ -1,4 +1,5 @@
 # Display
+persist.sys.meizu.aod_light_mode=0
 sys.brightness.disable_gamma_conversion=true
 
 # Radio

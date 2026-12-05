@@ -1,1 +1,2 @@
 user=_app seinfo=platform name=org.meizu.awlight isPrivApp=true domain=awlight_app type=app_data_file levelFrom=user
+user=_app seinfo=platform name=org.lineageos.meizu.doze domain=meizu_doze_app type=app_data_file levelFrom=user

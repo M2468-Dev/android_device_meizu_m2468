@@ -1,0 +1,4 @@
+type meizu_doze_app, domain, coredomain;
+app_domain(meizu_doze_app)
+platform_app_domain(meizu_doze_app)
+set_prop(meizu_doze_app, meizu_aod_light_mode_prop)
