@@ -1,0 +1,6 @@
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Goodix double tap gesture
+/sys/devices/platform/main_touch.0 gesture/double_en 0660 system system
