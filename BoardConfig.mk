@@ -205,6 +205,7 @@ ENABLE_VENDOR_RIL_SERVICE := true
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include hardware/meizu/sepolicy/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += hardware/meizu/sepolicy/doze/private
 
 # System properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/configs/properties/odm.prop
