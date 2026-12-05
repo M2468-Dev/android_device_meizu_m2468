@@ -9,3 +9,8 @@ on post-fs-data
 
 on charger
     write /sys/kernel/cnss/recovery 3
+
+# Fingerprint
+on boot
+    chown system system /sys/kernel/display_drivers/hbm
+    chown system system /sys/kernel/display_drivers/fp_result
