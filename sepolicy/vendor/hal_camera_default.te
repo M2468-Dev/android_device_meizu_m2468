@@ -1,0 +1,1 @@
+hal_attribute_service(hal_camera, vendor_hal_camera_postproc_service)

@@ -1,0 +1,8 @@
+add_hwservice(hal_nfc_default, vendor_hal_tms_nfc_hwservice)
+allow hal_nfc_default vendor_hal_tms_ese_hwservice:hwservice_manager find;
+binder_call(hal_nfc_default, hal_secure_element_default)
+
+allow hal_nfc_default vendor_tms_nfc_device:chr_file { getattr ioctl open read write };
+allowxperm hal_nfc_default vendor_tms_nfc_device:chr_file ioctl { 0xe901-0xe903 0xe90c };
+allow hal_nfc_default vendor_sysfs_nfc_chip_name:file r_file_perms;
+set_prop(hal_nfc_default, vendor_tms_nfc_prop)

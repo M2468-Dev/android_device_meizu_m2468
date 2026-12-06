@@ -1,1 +1,3 @@
 type vendor_aw2016_device, dev_type;
+type vendor_jiiov_fp_device, dev_type;
+type vendor_tms_nfc_device, dev_type;
