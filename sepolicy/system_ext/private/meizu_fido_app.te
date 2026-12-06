@@ -1,0 +1,4 @@
+type meizu_fido_app, domain, coredomain;
+app_domain(meizu_fido_app)
+platform_app_domain(meizu_fido_app)
+hal_client_domain(meizu_fido_app, hal_meizu_fido)

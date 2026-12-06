@@ -1,0 +1,5 @@
+type vendor_hal_meizu_fido_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_hal_meizu_ifaa_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_hal_meizu_sensor_aux_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_hal_tms_ese_hwservice, hwservice_manager_type, protected_hwservice;
+type vendor_hal_tms_nfc_hwservice, hwservice_manager_type, protected_hwservice;
