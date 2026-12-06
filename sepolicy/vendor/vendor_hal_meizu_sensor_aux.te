@@ -1,0 +1,15 @@
+type vendor_hal_meizu_sensor_aux, domain;
+type vendor_hal_meizu_sensor_aux_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_meizu_sensor_aux)
+
+hal_server_domain(vendor_hal_meizu_sensor_aux, hal_meizu_sensor_aux)
+hal_client_domain(hal_sensors_default, hal_meizu_sensor_aux)
+hal_attribute_hwservice(hal_meizu_sensor_aux, vendor_hal_meizu_sensor_aux_hwservice)
+binder_call(hal_meizu_sensor_aux_client, hal_meizu_sensor_aux_server)
+binder_call(hal_meizu_sensor_aux_server, hal_meizu_sensor_aux_client)
+
+# The auxiliary sensor implementation sends SSC requests over QRTR.
+allow vendor_hal_meizu_sensor_aux self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_hal_meizu_sensor_aux vendor_sysfs_graphics:dir search;
+allow vendor_hal_meizu_sensor_aux vendor_sysfs_graphics:file r_file_perms;
+get_prop(vendor_hal_meizu_sensor_aux, vendor_sensors_prop)

@@ -1,0 +1,2 @@
+type vendor_sysfs_cnss_recovery, fs_type, sysfs_type;
+type vendor_sysfs_nfc_chip_name, fs_type, sysfs_type;

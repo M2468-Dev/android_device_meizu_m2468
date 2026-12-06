@@ -1,0 +1,12 @@
+type vendor_hal_meizu_ifaa, domain;
+type vendor_hal_meizu_ifaa_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_meizu_ifaa)
+
+hal_server_domain(vendor_hal_meizu_ifaa, hal_meizu_ifaa)
+hal_client_domain(system_app, hal_meizu_ifaa)
+hal_attribute_hwservice(hal_meizu_ifaa, vendor_hal_meizu_ifaa_hwservice)
+binder_call(hal_meizu_ifaa_client, hal_meizu_ifaa_server)
+
+set_prop(vendor_hal_meizu_ifaa, vendor_meizu_ifaa_prop)
+get_prop(system_app, vendor_meizu_ifaa_prop)
+get_prop(system_app, vendor_meizu_fingerprint_config_prop)
