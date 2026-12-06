@@ -1,0 +1,17 @@
+hal_client_domain(hal_fingerprint_default, vendor_hal_perf)
+
+allow hal_fingerprint_default vendor_jiiov_fp_device:chr_file { getattr ioctl open read write };
+# ANC driver commands, as defined in jiiov_fingerprint.h.
+allowxperm hal_fingerprint_default vendor_jiiov_fp_device:chr_file ioctl {
+    0x6100-0x6108 0x610b-0x610c 0x610e-0x6110 0x6112-0x6113
+};
+allow hal_fingerprint_default self:netlink_socket { bind create read write };
+
+allow hal_fingerprint_default vendor_sysfs_fingerprint:file { open read write };
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default vendor_persist_qti_fp_file:dir rw_dir_perms;
+allow hal_fingerprint_default vendor_persist_qti_fp_file:file create_file_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:dir create;
+
+get_prop(hal_fingerprint_default, vendor_meizu_fingerprint_config_prop)
+set_prop(hal_fingerprint_default, vendor_anc_fingerprint_prop)

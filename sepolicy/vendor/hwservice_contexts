@@ -1,0 +1,5 @@
+vendor.meizu.hardware.fido::IFIDODaemon    u:object_r:vendor_hal_meizu_fido_hwservice:s0
+vendor.meizu.hardware.ifaa::IIFAADaemon    u:object_r:vendor_hal_meizu_ifaa_hwservice:s0
+vendor.meizu.sensor_aux::ISensorAux        u:object_r:vendor_hal_meizu_sensor_aux_hwservice:s0
+vendor.tms.tmsese::ITmsEse                 u:object_r:vendor_hal_tms_ese_hwservice:s0
+vendor.tms.tmsnfc::ITmsNfc                 u:object_r:vendor_hal_tms_nfc_hwservice:s0

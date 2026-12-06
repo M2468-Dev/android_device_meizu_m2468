@@ -1,0 +1,9 @@
+typeattribute hal_fingerprint_default vendor_meizu_qsee_client;
+typeattribute vendor_hal_meizu_fido vendor_meizu_qsee_client;
+typeattribute vendor_hal_meizu_ifaa vendor_meizu_qsee_client;
+
+allow vendor_meizu_qsee_client tee_device:chr_file { ioctl open read write };
+# SMCINVOKE_IOCTL_{INVOKE_REQ,ACCEPT_REQ,SERVER_REQ,ACK_LOCAL_OBJ}
+allowxperm vendor_meizu_qsee_client tee_device:chr_file ioctl { 0x9801-0x9804 };
+allow vendor_meizu_qsee_client { vendor_dmabuf_qseecom_heap_device vendor_dmabuf_qseecom_ta_heap_device }:chr_file { ioctl open read };
+allowxperm vendor_meizu_qsee_client { vendor_dmabuf_qseecom_heap_device vendor_dmabuf_qseecom_ta_heap_device }:chr_file ioctl 0x4800;
