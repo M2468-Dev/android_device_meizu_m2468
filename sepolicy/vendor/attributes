@@ -1,0 +1,5 @@
+hal_attribute(meizu_ifaa)
+hal_attribute(meizu_sensor_aux)
+
+# Vendor services that load Meizu trusted applications through QSEECom.
+attribute vendor_meizu_qsee_client;

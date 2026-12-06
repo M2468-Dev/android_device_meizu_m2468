@@ -1,0 +1,7 @@
+vendor_internal_prop(vendor_anc_fingerprint_prop)
+vendor_internal_prop(vendor_meizu_camera_id_prop)
+vendor_restricted_prop(vendor_meizu_fido_prop)
+vendor_restricted_prop(vendor_meizu_fingerprint_config_prop)
+vendor_restricted_prop(vendor_meizu_ifaa_prop)
+vendor_internal_prop(vendor_meizu_thermal_uclamp_prop)
+vendor_internal_prop(vendor_tms_nfc_prop)

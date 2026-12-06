@@ -1,0 +1,10 @@
+type vendor_hal_meizu_fido, domain;
+type vendor_hal_meizu_fido_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_meizu_fido)
+hal_server_domain(vendor_hal_meizu_fido, hal_meizu_fido)
+
+hal_attribute_hwservice(hal_meizu_fido, vendor_hal_meizu_fido_hwservice)
+binder_call(hal_meizu_fido_client, hal_meizu_fido_server)
+
+set_prop(vendor_hal_meizu_fido, vendor_meizu_fido_prop)
+get_prop(hal_meizu_fido_client, vendor_meizu_fido_prop)
