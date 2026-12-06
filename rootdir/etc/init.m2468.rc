@@ -1,5 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 
+# Lineage Health
+on boot
+    wait /sys/class/qcom-battery/charging_enabled
+    chown system system /sys/class/qcom-battery/charging_enabled
+    chmod 0660 /sys/class/qcom-battery/charging_enabled
+
 # Apply the selected mode after persistent properties have been restored.
 on property:sys.boot_completed=1 && property:vendor.all.modules.ready=1 && property:persist.sys.meizu.aod_light_mode=*
     wait /sys/kernel/display_drivers/aod_light_mode
