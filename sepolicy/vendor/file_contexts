@@ -1,4 +1,27 @@
+# A/B partitions
+/dev/block/platform/soc/1d84000\.ufshc/by-name/logo_[ab]    u:object_r:vendor_custom_ab_block_device:s0
+
+# FIDO
+/(vendor|system/vendor)/bin/hw/vendor\.meizu\.hardware\.fido@2\.0-service    u:object_r:vendor_hal_meizu_fido_exec:s0
+
+# Fingerprint
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.meizu\.m2468    u:object_r:hal_fingerprint_default_exec:s0
+/dev/jiiov_fp    u:object_r:vendor_jiiov_fp_device:s0
+/data/vendor/fingerprint(/.*)?    u:object_r:fingerprint_vendor_data_file:s0
+/mnt/vendor/persist/fingerprint/jiiov(/.*)?    u:object_r:vendor_persist_qti_fp_file:s0
+
+# IFAA
+/(vendor|system/vendor)/bin/hw/vendor\.meizu\.hardware\.ifaa@1\.0-service    u:object_r:vendor_hal_meizu_ifaa_exec:s0
+
+# Lights
 /(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.meizu    u:object_r:hal_light_default_exec:s0
 /dev/aw2016_led    u:object_r:vendor_aw2016_device:s0
 /sys/devices/platform/soc/8c0000\.qcom,qupv3_2_geni_se/89c000\.i2c/i2c-[0-9]+/[0-9]+-0064/leds/rgb_led(/.*)?    u:object_r:sysfs_leds:s0
+
+# NFC
+/(vendor|system/vendor)/bin/hw/android\.hardware\.nfc@1\.2-service-tms    u:object_r:hal_nfc_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.secure_element@1\.2-service-tms    u:object_r:hal_secure_element_default_exec:s0
+/dev/tms_nfc    u:object_r:vendor_tms_nfc_device:s0
+
+# Sensors
+/(vendor|system/vendor)/bin/hw/vendor\.meizu\.sensor_aux@1\.0-default-service    u:object_r:vendor_hal_meizu_sensor_aux_exec:s0
