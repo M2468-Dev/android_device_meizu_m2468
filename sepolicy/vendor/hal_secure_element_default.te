@@ -1,0 +1,8 @@
+add_hwservice(hal_secure_element_default, vendor_hal_tms_ese_hwservice)
+allow hal_secure_element_default vendor_hal_tms_nfc_hwservice:hwservice_manager find;
+binder_call(hal_secure_element_default, hal_nfc_default)
+
+# The THN31 eSE transport shares the NFC character device.
+allow hal_secure_element_default vendor_tms_nfc_device:chr_file { getattr ioctl open read write };
+allowxperm hal_secure_element_default vendor_tms_nfc_device:chr_file ioctl { 0xe901-0xe903 0xe90c };
+set_prop(hal_secure_element_default, vendor_tms_nfc_prop)

@@ -1,0 +1,4 @@
+set_prop(vendor_init, vendor_ims_prop)
+set_prop(vendor_init, vendor_meizu_fingerprint_config_prop)
+set_prop(vendor_init, vendor_meizu_ifaa_prop)
+set_prop(vendor_init, vendor_qcc_prop)

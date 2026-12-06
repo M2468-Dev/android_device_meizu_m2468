@@ -1,0 +1,3 @@
+allow vendor_thermal-engine cgroup:file { getattr open read };
+allow vendor_thermal-engine proc_sched:file { getattr open read };
+set_prop(vendor_thermal-engine, vendor_meizu_thermal_uclamp_prop)
