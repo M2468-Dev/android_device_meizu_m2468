@@ -175,8 +175,7 @@ case "$platformid" in
 		/vendor/bin/sh /vendor/bin/init.kernel.post_boot-kalama.sh 3
 		;;
 	*)
-		echo "***WARNING***: Invalid SoC ID\n\t No postboot settings applied!!\n"
-		source init.kernel.post_boot-kalama.sh fallback_setting
+		echo "Skipping Kalama post-boot settings for SoC ID $platformid"
 		;;
 esac
 
