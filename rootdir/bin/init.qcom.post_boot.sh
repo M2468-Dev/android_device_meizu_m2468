@@ -662,45 +662,6 @@ function disable_core_ctl() {
     fi
 }
 
-function enable_swap() {
-#    MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-#    MemTotal=${MemTotalStr:16:8}
-
-#    SWAP_ENABLE_THRESHOLD=1048576
-#    swap_enable=`getprop ro.vendor.qti.config.swap`
-    swap_enable=`getprop persist.sys.flyme.config.swap`
-    swap_size=`getprop persist.sys.flyme.config.swapsize`
-    swap_old_size=`getprop persist.sys.flyme.config.oldswapsize`
-
-	# Enable swap initially when flyme swap enalbed
-	if [ "$swap_enable" == "true" ]; then
-		case "$swap_size" in
-			"1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" )
-			;;
-			*)
-				let swap_size=1 #set default 1G
-			;;
-		esac
-
-		# Swap disk
-		if  [ -f /data/vendor/swap/swapfile ] && [ $swap_size != $swap_old_size ]; then
-			rm -f /data/vendor/swap/swapfile
-		fi
-		if [ ! -f /data/vendor/swap/swapfile ]; then
-			let size_count="($swap_size * 1024)"
-			dd if=/dev/zero of=/data/vendor/swap/swapfile bs=1m count=$size_count
-		fi
-		mkswap /data/vendor/swap/swapfile
-		swapon /data/vendor/swap/swapfile -p 1
-		setprop persist.sys.flyme.config.oldswapsize $swap_size
-	else
-		#remove swapfile
-		if  [ -f /data/vendor/swap/swapfile ]; then
-			rm -f /data/vendor/swap/swapfile
-		fi
-    fi
-}
-
 function configure_memory_parameters() {
     # Set Memory parameters.
     #
@@ -5829,10 +5790,6 @@ if [ -f /sys/devices/soc0/select_image ]; then
     echo $oem_version > /sys/devices/soc0/image_crm_version
 fi
 
-# Add by wenbinwu@meizu.com
-echo "Enable Flyme swap feature"
-enable_swap
-
 # Change console log level as per console config property
 console_config=`getprop persist.vendor.console.silent.config`
 case "$console_config" in
@@ -5850,10 +5807,8 @@ misc_link=$(ls -l /dev/block/bootdevice/by-name/misc)
 real_path=${misc_link##*>}
 setprop persist.vendor.mmi.misc_dev_path $real_path
 
-# Added by luoyongjie1@meizu.com {@
-setprop persist.vendor.ssr.restart_level ALL_ENABLE
+# Enable WLAN and PCSS recovery.
 echo 3 > /sys/kernel/cnss/recovery
-# @}
 
 # modem minidump collection {@
 #echo enabled > /sys/class/remoteproc/remoteproc3/coredump
