@@ -128,6 +128,7 @@ TARGET_KERNEL_EXT_MODULES := \
     meizu/compat:kbuild \
     meizu/cs35l43:kbuild \
     meizu/jiiov_fingerprint:kbuild \
+    meizu/thermal:kbuild \
     meizu/tms_nfc:kbuild
 
 TARGET_KERNEL_EXT_MODULES += \

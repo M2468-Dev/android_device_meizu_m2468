@@ -18,5 +18,9 @@ genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-00/c42d000.qcom,
 genfscon sysfs /devices/platform/main_touch.0/gesture/double_en u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/main_touch.0/gesture/single_en u:object_r:vendor_sysfs_sensors:s0
 
+# Thermal
+genfscon sysfs /devices/virtual/meizu/cpu_temp/temp u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/meizu/mz_thermal_log/scene u:object_r:vendor_sysfs_thermal_scene:s0
+
 # Wi-Fi
 genfscon sysfs /devices/platform/soc/b0000000.qcom,cnss-qca-converged/recovery u:object_r:vendor_sysfs_cnss_recovery:s0
