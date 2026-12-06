@@ -14,3 +14,6 @@ genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.i2c/i2c-
 # Sensors
 genfscon sysfs /devices/platform/main_touch.0/gesture/double_en u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/main_touch.0/gesture/single_en u:object_r:vendor_sysfs_sensors:s0
+
+# Wi-Fi
+genfscon sysfs /devices/platform/soc/b0000000.qcom,cnss-qca-converged/recovery u:object_r:vendor_sysfs_cnss_recovery:s0
