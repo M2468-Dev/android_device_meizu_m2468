@@ -121,6 +121,9 @@ repeater-i2c-eusb2.ko
 nb7vpq904m.ko
 pm8941-pwrkey.ko
 qti_battery_charger.ko
+meizu_charger_thermal.ko
+mz_thermal_virtual.ko
+meizu_thermal_compat.ko
 qcom-hv-haptics.ko
 pwm-ir-tx.ko
 i2c-msm-geni.ko
