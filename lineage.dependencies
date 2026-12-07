@@ -1,0 +1,18 @@
+[
+  {
+    "repository": "android_hardware_meizu",
+    "target_path": "hardware/meizu"
+  },
+  {
+    "repository": "android_kernel_meizu_sm8550",
+    "target_path": "kernel/meizu/sm8550"
+  },
+  {
+    "repository": "android_kernel_meizu_sm8550-devicetrees",
+    "target_path": "kernel/meizu/sm8550-devicetrees"
+  },
+  {
+    "repository": "android_kernel_meizu_sm8550-modules",
+    "target_path": "kernel/meizu/sm8550-modules"
+  }
+]
