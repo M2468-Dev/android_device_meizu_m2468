@@ -15,6 +15,12 @@ on boot
     chown system system /sys/kernel/display_drivers/hbm
     chown system system /sys/kernel/display_drivers/fp_result
 
+# SyncLight
+on boot
+    chown system system /sys/kernel/display_drivers/fullaod_enable
+    chown system system /sys/kernel/display_drivers/star_brightness
+    chown system system /sys/kernel/display_drivers/synclights_enable
+
 # Lineage Health
 on boot
     wait /sys/class/qcom-battery/charging_enabled
