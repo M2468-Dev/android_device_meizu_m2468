@@ -25,6 +25,7 @@ qcom_tsens.ko
 rpmh-regulator.ko
 dcvs_fp.ko
 qcom-dcvs.ko
+meizu_thermal_compat.ko
 bwmon.ko
 qcom-cpufreq-hw.ko
 sched-walt.ko
