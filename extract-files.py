@@ -43,6 +43,23 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so' : blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
 
+    'vendor/bin/thermal-engine-v2': blob_fixup()
+        # generic_dev_add: initialize the cooling ID to -1 so unmapped
+        # devices skip the reset of cdev0 and DCVS looks up its type.
+        # Reuse two null checks on stores into the calloc'd object.
+        .sig_replace('48 00 00 b4 68 3e 00 f9 88 0e 40 f9 48 00 00 b4 68 4a 00 f9',
+                     '09 00 80 12 68 3e 00 f9 88 0e 40 f9 69 56 00 b9')
+        # reset_dcvs_cooling_device: after a successful lookup, invalidate
+        # the last level before requesting 0. A restarted service inherits
+        # the kernel state but starts with a zeroed cache. Reuse the unused
+        # max_state path formatting block (0x25fb0) and resume at 0x25ff0.
+        .sig_replace('03 ff ff d0 63 c0 08 91 e0 83 0b 91 01 20 80 52 02 20 80 52 e4 03 13 2a ec d1 ff 97',
+                     'a8 12 00 d0 09 00 80 12 09 0d 0f b9 0d 00 00 14')
+        # dcvs_request: return through the error/unlock path on lookup
+        # failure instead of trying to open an empty path.
+        .sig_replace('6a 00 00 14 9f 06 00 31 00 01 00 54 23 ff ff d0',
+                     '6a 00 00 14 9f 06 00 31 e0 0c 00 54'),
+
     'vendor/lib64/anc.hal.so': blob_fixup()
         .add_needed('libion.so'),
 
