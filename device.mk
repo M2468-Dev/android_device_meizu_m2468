@@ -179,6 +179,7 @@ PRODUCT_PACKAGES += \
 
 # Init
 PRODUCT_PACKAGES += \
+    init.m2468.rc \
     init.qcom.rc \
     init.qti.kernel.rc \
     init.target.rc \
@@ -324,6 +325,7 @@ PRODUCT_COPY_FILES += \
 
 # Ueventd
 PRODUCT_PACKAGES += \
+    ueventd.m2468.rc \
     ueventd.qcom.rc
 
 # Update engine
