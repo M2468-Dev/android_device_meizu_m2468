@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Enable WLAN and PCSS recovery.
+on post-fs-data
+    write /sys/kernel/cnss/recovery 3
+
+on charger
+    write /sys/kernel/cnss/recovery 3
