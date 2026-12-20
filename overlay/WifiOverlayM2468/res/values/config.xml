@@ -4,18 +4,110 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <string-array name="config_wifiCharsetsForSsidTranslation">
-        <item>all,EUC-JP</item>
-        <item>zh,GBK</item>
-        <item>ko,EUC-KR</item>
-    </string-array>
+    <!-- boolean indicating whether the WiFi chipset has 5GHz band support.
+         Note: This config is replacing the config_wifi_dual_band_support
+         since more bands may now be supported (such as 6GHz), the naming dual_band
+         is no longer indicative, and a separate config now exists for each band -->
+    <bool name="config_wifi5ghzSupport">true</bool>
 
-    <integer-array name="config_wifiConnectedScanIntervalScheduleSec">
-        <item>40</item>
-        <item>60</item>
-        <item>80</item>
-        <item>160</item>
+    <!-- boolean indicating whether the WiFi chipset has 6GHz band support -->
+    <bool name="config_wifi6ghzSupport">true</bool>
+
+    <!-- Boolean indicating whether the wifi chipset supports background scanning mechanism.
+         This mechanism allows the host to remain in suspend state and the dongle to actively
+         scan and wake the host when a configured SSID is detected by the dongle. This chipset
+         capability can provide power savings when wifi needs to be always kept on. -->
+    <bool name="config_wifi_background_scan_support">true</bool>
+
+    <!-- The default values chosen here establish four non-overlapping categories:
+             saved, unmetered
+             unsaved, unmetered
+             saved, metered
+             unsaved, metered
+         These values can be reduced to allow overlapping between categories. -->
+    <integer name="config_wifiFrameworkUnmeteredNetworkBonus">20</integer>
+
+    <!-- Integer indicating maximum hardware supported client number of soft ap -->
+    <integer name="config_wifiHardwareSoftapMaxClientCount">5</integer>
+
+    <!-- boolean indicating whether or not to auto-upgrade band setting configuration to dual bands during cloud configuration restore when device supported -->
+    <bool name="config_wifiSoftapAutoUpgradeToBridgedConfigWhenSupported">false</bool>
+
+    <!-- Boolean indicating performing a partial initial scan is enabled -->
+    <bool name="config_wifiEnablePartialInitialScan">true</bool>
+
+    <!-- Boolean indicating that only configurations that have the same pre-shared key will be linked -->
+    <bool name="config_wifi_only_link_same_credential_configurations">false</bool>
+
+    <!-- Wifi driver supports Automatic channel selection (ACS) for softap -->
+    <bool name="config_wifi_softap_acs_supported">true</bool>
+
+    <!-- Wifi driver supports WPA3 Simultaneous Authentication of Equals (WPA3-SAE) for softap -->
+    <bool name="config_wifi_softap_sae_supported">true</bool>
+
+    <!-- Wifi driver supports IEEE80211AC for softap -->
+    <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>
+
+    <!-- Wifi driver supports IEEE80211AX for softap -->
+    <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
+
+    <!-- Wifi driver supports IEEE80211BE for softap -->
+    <bool name="config_wifiSoftapIeee80211beSupported">true</bool>
+
+    <!-- Wifi driver supports IEEE80211AX single user beamformer for softap -->
+    <bool name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
+
+    <!-- Wifi driver supports IEEE80211AX single user beamformee for softap -->
+    <bool name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
+
+    <!-- Wifi driver supports 6GHz band for softap when chip support 6GHz -->
+    <bool name="config_wifiSoftap6ghzSupported">true</bool>
+
+    <!-- Indicates that connected MAC randomization is supported on this device -->
+    <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
+
+    <!-- Indicates that p2p MAC randomization is supported on this device -->
+    <bool name="config_wifi_p2p_mac_randomization_supported">true</bool>
+
+    <!-- Indicates that AP mode MAC randomization is supported on this device -->
+    <bool name="config_wifi_ap_mac_randomization_supported">false</bool>
+
+    <!-- Indicates that bridged AP mode is supported on this device provided that
+     the device interface combination allows for it -->
+    <bool name="config_wifiBridgedSoftApSupported">true</bool>
+
+    <!-- Indicates that dynamic country code update in AP mode is supported on this device -->
+    <bool name="config_wifiSoftApDynamicCountryCodeUpdateSupported">true</bool>
+
+    <!-- Indicates that dynamic country code update in STA mode is supported on this device -->
+    <bool name="config_wifiStaDynamicCountryCodeUpdateSupported">true</bool>
+
+    <!-- Configure wifi tcp buffersizes in the form:
+         rmem_min,rmem_def,rmem_max,wmem_min,wmem_def,wmem_max -->
+    <string name="config_wifi_tcp_buffers" translatable="false">2097152,4194304,8388608,2097152,4194304,8388608</string>
+
+    <!--
+    Controls the mapping between RSSI and RSSI levels.
+
+    RSSI                                    RSSI Level
+    (-infinity, thresholds[0])                       0
+    [threshold[0], threshold[1])                     1
+    [threshold[1], threshold[2])                     2
+    ...                                            ...
+    [threshold[len-2], threshold[len-1])         len-1
+    [threshold[len-1], +infinity)                  len
+
+    where:
+        [a, b) is the range of integers `n` such that a <= n < b
+        `threshold[i]` represents the i'th element of the config_wifiRssiLevelThresholds array
+        and `len` is the length of the config_wifiRssiLevelThresholds array.
+    -->
+    <integer-array name="config_wifiRssiLevelThresholds">
+        <item>-77</item>
+        <item>-63</item>
     </integer-array>
+
+    <!-- Array describing scanning schedule in seconds when device is disconnected and screen is on -->
     <integer-array name="config_wifiDisconnectedScanIntervalScheduleSec">
         <item>20</item>
         <item>20</item>
@@ -25,6 +117,26 @@
         <item>20</item>
         <item>30</item>
     </integer-array>
+
+    <!-- Array describing scanning schedule in seconds when device is connected and screen is on -->
+    <integer-array name="config_wifiConnectedScanIntervalScheduleSec">
+        <item>40</item>
+        <item>60</item>
+        <item>80</item>
+        <item>160</item>
+    </integer-array>
+
+    <!-- This controls the scan type when config_wifiDisconnectedScanIntervalScheduleSec is being
+    used as the scan schedule.
+
+    Valid values: a non-empty list of WifiAnnotations#ScanType of variable length.
+    For example, if this is programmed as
+        <item>2</item>
+        <item>2</item>
+        <item>1</item>
+    then the first 2 periodic scan will be of type WifiScanner.SCAN_TYPE_HIGH_ACCURACY, and from
+    the 3rd scan onward, the scan type will be WifiScanner.SCAN_TYPE_LOW_POWER.
+    -->
     <integer-array name="config_wifiDisconnectedScanType">
         <item>2</item>
         <item>2</item>
@@ -34,52 +146,89 @@
         <item>2</item>
         <item>0</item>
     </integer-array>
-    <integer-array name="config_wifiRssiLevelThresholds">
-        <item>-77</item>
-        <item>-63</item>
-    </integer-array>
 
-    <bool name="config_wifi5ghzSupport">true</bool>
-    <bool name="config_wifi6ghzSupport">true</bool>
-    <bool name="config_wifiAllowMultipleNetworksOnSameAwareNdi">true</bool>
-    <bool name="config_wifi_ap_mac_randomization_supported">false</bool>
-    <bool name="config_wifi_background_scan_support">true</bool>
-    <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
-    <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
-    <bool name="config_wifiEnablePartialInitialScan">true</bool>
-    <bool name="config_wifiForcedSoftApRestartWhenCountryCodeChanged">false</bool>
-    <bool name="config_wifiMultiStaMultiInternetConcurrencyEnabled">true</bool>
-    <bool name="config_wifiMultiStaRestrictedConcurrencyEnabled">true</bool>
-    <bool name="config_wifiNetworkCentricQosPolicyFeatureEnabled">true</bool>
-    <bool name="config_wifi_only_link_same_credential_configurations">false</bool>
-    <bool name="config_wifi_p2p_mac_randomization_supported">true</bool>
-    <bool name="config_wifiSaeH2eSupported">true</bool>
-    <bool name="config_wifiSaeUpgradeOffloadEnabled">true</bool>
-    <bool name="config_wifiSoftApDynamicCountryCodeUpdateSupported">true</bool>
-    <bool name="config_wifiSoftap6ghzSupported">true</bool>
-    <bool name="config_wifi_softap_acs_supported">true</bool>
-    <bool name="config_wifiSoftapAcsIncludeDfs">true</bool>
-    <bool name="config_wifiSoftapAutoUpgradeToBridgedConfigWhenSupported">false</bool>
-    <bool name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
-    <bool name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
-    <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>
-    <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
-    <bool name="config_wifiSoftapIeee80211beSupported">true</bool>
-    <bool name="config_wifiSoftapOweSupported">true</bool>
-    <bool name="config_wifiSoftapOweTransitionSupported">true</bool>
-    <bool name="config_wifi_softap_sae_supported">true</bool>
-    <bool name="config_wifiStaDynamicCountryCodeUpdateSupported">true</bool>
-    <bool name="config_wifiUpdateCountryCodeFromScanResultGeneric">true</bool>
-    <bool name="config_wifiBridgedSoftApSupported">true</bool>
-
-    <integer name="config_wifiBssidBlocklistMonitorApUnableToHandleNewStaThreshold">3</integer>
-    <integer name="config_wifiDelayDisconnectOnImsLostMs">1000</integer>
+    <!-- List of constants to indicate how many failures are needed to temporarily disable a network
+    from auto-connect -->
     <integer name="config_wifiDisableReasonAssociationRejectionThreshold">8</integer>
     <integer name="config_wifiDisableReasonAuthenticationFailureThreshold">8</integer>
     <integer name="config_wifiDisableReasonByWrongPasswordThreshold">0</integer>
-    <integer name="config_wifiFrameworkUnmeteredNetworkBonus">20</integer>
-    <integer name="config_wifiHardwareSoftapMaxClientCount">5</integer>
+
+    <!-- List of constants that indicate the number of consecutive failures per type needed to block a BSSID.
+    A blocked BSSID will not be considered in network selection and firmware roaming.-->
+    <integer name="config_wifiBssidBlocklistMonitorApUnableToHandleNewStaThreshold">3</integer>
+
+    <!-- Enable WPA2 to WPA3 auto-upgrade offload to capable Driver/Firmware -->
+    <bool name="config_wifiSaeUpgradeOffloadEnabled">true</bool>
+
+    <!-- Wifi driver Automatic channel selection (ACS) for softap to include DFS channels -->
+    <bool name="config_wifiSoftapAcsIncludeDfs">true</bool>
+
+    <!-- integer indicating additional disconnect delay (in ms) after IMS onLost() indication is received -->
+    <integer name="config_wifiDelayDisconnectOnImsLostMs">1000</integer>
+
+    <!-- Enable concurrent restricted connectivity + internet connectivity
+         Note: this is conditional on the device supporting dual concurrent STAs. -->
+    <bool name="config_wifiMultiStaRestrictedConcurrencyEnabled">true</bool>
+
+    <!-- Enable concurrent internet connectivity + internet connectivity
+         Note: this is conditional on the device supporting dual concurrent STAs. -->
+    <bool name="config_wifiMultiStaMultiInternetConcurrencyEnabled">true</bool>
+
+    <!-- Enable Aware NDP interface selection on interface that already has network set up.
+     Note: the default AOSP Android does not support multiple networks on the same Aware NDI.
+     Enabling this configuration will restore legacy behavior but may result in incorrect behavior.
+     -->
+    <bool name="config_wifiAllowMultipleNetworksOnSameAwareNdi">true</bool>
+
+    <!-- Indicates that SAE Hash-to-Element is supported on this device -->
+    <bool name="config_wifiSaeH2eSupported">true</bool>
+
+    <!-- Integer threshold for max number of WifiConfigurations that can be saved on the device.
+         A value of -1 indicates no limit. If a max number is specified, then under-used configs will
+         be deleted to make room for new configs.-->
     <integer name="config_wifiMaxNumWifiConfigurations">1000</integer>
 
-    <string name="config_wifi_tcp_buffers" translatable="false">2097152,4194304,8388608,2097152,4194304,8388608</string>
+    <!-- Indicates whether or not the WLAN driver supports the NL80211_CMD_REG_CHANGE or
+         NL80211_CMD_WIPHY_REG_CHANGE events which indicate the current country code which is
+         being used by the WLAN driver. If the driver doesn't support these events
+         (configuration is `false`) then the driver must handle the setCountryCode request from
+         HAL as a blocking call. In such a case the country code will be applied
+         immediately after the country code is sent to the driver (if the method returns a
+         success). -->
+    <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
+
+    <!-- Wifi driver supports Opportunistic Wireless Encryption (OWE) Transition
+         aka Enhanced Open for Soft-AP -->
+    <bool name="config_wifiSoftapOweTransitionSupported">true</bool>
+
+    <!-- Wifi driver supports Opportunistic Wireless Encryption (OWE)
+         aka Enhanced Open for Soft-AP -->
+    <bool name="config_wifiSoftapOweSupported">true</bool>
+
+    <!-- Indicates whether or not the Soft AP needs to be restarted when country code changed -->
+    <bool name="config_wifiForcedSoftApRestartWhenCountryCodeChanged">false</bool>
+
+    <!-- Indicates whether the network-centric QoS policy feature is enabled. -->
+    <bool name="config_wifiNetworkCentricQosPolicyFeatureEnabled">true</bool>
+
+    <!-- Lists each alternate character set per locale language for SSID translation to UTF-8. This
+         will translate all SSIDs encoded with the specified character set from the native layer
+         into UTF-8 SSIDs. The translated SSIDs are then converted back to the original character
+         set when passed back to the native layer. This effectively switches all non-UTF-8 APs into
+         UTF-8 APs from the perspective of the framework and apps, and is intended to provide
+         backwards compatibility with apps that only work with UTF-8 SSIDs. Values must be in the
+         form of the locale language and canonical java.nio Charset name, separated by a comma. If
+         the locale language is "all", then the character set will apply to all locale languages
+         that do not specify their own character set. -->
+    <string-array name="config_wifiCharsetsForSsidTranslation" translatable="false">
+        <item>all,EUC-JP</item>
+        <item>zh,GBK</item>
+        <item>ko,EUC-KR</item>
+    </string-array>
+
+    <!-- Boolean indicating whether the framework updates country from scan results when there is
+         no telephony country code. This is applied to all generic cases and might require the
+         regulatory approval (for example, FCC pre-approval is required according to "594280 D01
+         Software Configuration Control v02r01").-->
+    <bool name="config_wifiUpdateCountryCodeFromScanResultGeneric">true</bool>
 </resources>
