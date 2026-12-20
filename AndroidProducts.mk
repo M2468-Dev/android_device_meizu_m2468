@@ -5,8 +5,3 @@
 
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_m2468.mk
-
-COMMON_LUNCH_CHOICES := \
-    lineage_m2468-eng \
-    lineage_m2468-user \
-    lineage_m2468-userdebug
