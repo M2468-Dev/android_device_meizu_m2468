@@ -530,9 +530,6 @@ vendor/lib64/libsynx.so
 vendor/lib64/libthreadutils.so
 vendor/lib64/vendor.qti.hardware.qxr-V1-ndk.so
 
-# Camera Config
-vendor/etc/camera/camxoverridesettings.txt
-
 # Camera firmware
 vendor/firmware/CAMERA_ICP.b00
 vendor/firmware/CAMERA_ICP.b01
